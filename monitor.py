@@ -1,3 +1,4 @@
+import html
 import json
 import os
 import re
@@ -8,7 +9,11 @@ import requests
 
 SEEN_FILE = "seen_jobs.json"
 JOBS_FILE = "jobs.json"
-HEADERS = {"User-Agent": "fintech-job-watcher/2.0"}
+HEADERS = {"User-Agent": "fintech-job-watcher/2.1"}
+
+# Drop any job whose minimum required YoE exceeds this number
+# 3 = keeps 0-3 YoE (drops 4+ and 5+ YoE). Change to 2 or 4 if preferred.
+MAX_MIN_YOE = 3
 
 GREENHOUSE_COMPANIES = ["stripe", "coinbase", "block", "robinhood", "affirm", "brex", "chime", "gusto"]
 LEVER_COMPANIES = ["plaid"]
@@ -21,7 +26,6 @@ TITLE_INCLUDE = [
     "developer productivity", "infrastructure engineer"
 ]
 
-# Word-boundary regex to block mid/senior/management levels without false positives
 SENIORITY_EXCLUDE_RE = re.compile(
     r"\b("
     r"senior|sr\.?|staff|principal|distinguished|fellow|lead|tech lead|tlm|"
@@ -36,6 +40,24 @@ LOCATION_INCLUDE = [
     "california", "seattle", "new york", "nyc", "us", "usa", "hybrid"
 ]
 
+# Matches "5+ years of ... experience", "4-6 years building ...", "at least 5 years of ..."
+YOE_RE = re.compile(
+    r"\b(?:at least\s+|minimum(?:\s+of)?\s+)?"
+    r"(\d{1,2})\s*(?:\+|(?:\s*(?:-|–|—|to)\s*\d{1,2}\+?))?\s*"
+    r"(?:years?|yrs?)\s+(?:of\s+)?"
+    r"(?:[a-z0-9/&-]+\s+){0,5}?"
+    r"(?:experience|software|engineering|development|programming|coding|"
+    r"industry|professional|production|building|designing|working)\b",
+    re.IGNORECASE,
+)
+
+# Matches "$150,000 - $210,000", "$150,000 to $210,000", "$150k - $210k"
+SALARY_RE = re.compile(
+    r"\$\s*(\d{2,3}(?:,\d{3})+|\d{2,3}\s*[kK])\s*"
+    r"(?:-|–|—|to)\s*"
+    r"\$?\s*(\d{2,3}(?:,\d{3})+|\d{2,3}\s*[kK])"
+)
+
 
 def load_json(path, default):
     if os.path.exists(path):
@@ -49,7 +71,58 @@ def save_json(path, data):
         json.dump(data, f, indent=2)
 
 
-def matches_criteria(title, location):
+def clean_html(raw_text):
+    if not raw_text:
+        return ""
+    # Greenhouse sometimes double-escapes HTML entities
+    text = html.unescape(html.unescape(raw_text))
+    text = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def parse_dollar(token):
+    t = token.lower().replace(",", "").replace(" ", "")
+    if t.endswith("k"):
+        return int(t[:-1]) * 1000
+    return int(t)
+
+
+def extract_salary(text, structured_summary=None):
+    if structured_summary:
+        # Try to normalize Ashby's structured summary if it contains a range
+        m = SALARY_RE.search(structured_summary)
+        if m:
+            low, high = parse_dollar(m.group(1)), parse_dollar(m.group(2))
+            if 60_000 <= low <= high <= 900_000:
+                return f"${low:,} – ${high:,}"
+        return structured_summary
+
+    candidates = []
+    for m in SALARY_RE.finditer(text):
+        low = parse_dollar(m.group(1))
+        high = parse_dollar(m.group(2))
+        if 60_000 <= low <= high <= 900_000:
+            candidates.append((low, high))
+
+    if not candidates:
+        return "Not listed"
+
+    # Prefer the highest pay band (typically SF Bay Area / Zone 1)
+    low, high = max(candidates, key=lambda pair: pair[1])
+    return f"${low:,} – ${high:,}"
+
+
+def exceeds_max_yoe(text):
+    if not text:
+        return False
+    for m in YOE_RE.finditer(text):
+        min_years = int(m.group(1))
+        if MAX_MIN_YOE < min_years <= 20:
+            return True
+    return False
+
+
+def matches_criteria(title, location, description):
     t = title.lower()
     loc = (location or "").lower()
     if not any(k in t for k in TITLE_INCLUDE):
@@ -58,28 +131,33 @@ def matches_criteria(title, location):
         return False
     if loc and not any(k in loc for k in LOCATION_INCLUDE):
         return False
+    if exceeds_max_yoe(description):
+        return False
     return True
 
 
 def fetch_jobs():
     found = []
 
-    # 1. Greenhouse
+    # 1. Greenhouse (?content=true returns full description)
     for slug in GREENHOUSE_COMPANIES:
         try:
-            r = requests.get(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs", headers=HEADERS, timeout=15)
+            url = f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true"
+            r = requests.get(url, headers=HEADERS, timeout=20)
             if r.status_code != 200:
                 print(f"[WARN] Greenhouse {slug}: HTTP {r.status_code}")
                 continue
             for job in r.json().get("jobs", []):
                 title = job.get("title", "")
                 loc = job.get("location", {}).get("name", "")
-                if matches_criteria(title, loc):
+                desc = clean_html(job.get("content", ""))
+                if matches_criteria(title, loc, desc):
                     found.append({
                         "id": f"gh_{slug}_{job['id']}",
                         "company": slug.capitalize(),
                         "title": title,
                         "location": loc or "Unspecified",
+                        "salary": extract_salary(desc),
                         "url": job.get("absolute_url", ""),
                     })
         except Exception as e:
@@ -88,28 +166,37 @@ def fetch_jobs():
     # 2. Lever
     for slug in LEVER_COMPANIES:
         try:
-            r = requests.get(f"https://api.lever.co/v0/postings/{slug}?mode=json", headers=HEADERS, timeout=15)
+            url = f"https://api.lever.co/v0/postings/{slug}?mode=json"
+            r = requests.get(url, headers=HEADERS, timeout=20)
             if r.status_code != 200:
                 print(f"[WARN] Lever {slug}: HTTP {r.status_code}")
                 continue
             for job in r.json():
                 title = job.get("text", "")
                 loc = job.get("categories", {}).get("location", "")
-                if matches_criteria(title, loc):
+                parts = [
+                    job.get("descriptionPlain", ""),
+                    " ".join(clean_html(item.get("content", "")) for item in job.get("lists", [])),
+                    job.get("additionalPlain", ""),
+                ]
+                desc = " ".join(parts)
+                if matches_criteria(title, loc, desc):
                     found.append({
                         "id": f"lever_{slug}_{job['id']}",
                         "company": slug.capitalize(),
                         "title": title,
                         "location": loc or "Unspecified",
+                        "salary": extract_salary(desc),
                         "url": job.get("hostedUrl", ""),
                     })
         except Exception as e:
             print(f"[ERR] Lever {slug}: {e}")
 
-    # 3. Ashby
+    # 3. Ashby (?includeCompensation=true returns structured pay + description)
     for slug in ASHBY_COMPANIES:
         try:
-            r = requests.get(f"https://api.ashbyhq.com/posting-api/job-board/{slug}", headers=HEADERS, timeout=15)
+            url = f"https://api.ashbyhq.com/posting-api/job-board/{slug}?includeCompensation=true"
+            r = requests.get(url, headers=HEADERS, timeout=20)
             if r.status_code != 200:
                 print(f"[WARN] Ashby {slug}: HTTP {r.status_code}")
                 continue
@@ -117,12 +204,15 @@ def fetch_jobs():
             for job in r.json().get("jobs", []):
                 title = job.get("title", "")
                 loc = job.get("location", "")
-                if matches_criteria(title, loc):
+                desc = job.get("descriptionPlain") or clean_html(job.get("descriptionHtml", ""))
+                comp_summary = (job.get("compensation") or {}).get("compensationTierSummary")
+                if matches_criteria(title, loc, desc):
                     found.append({
                         "id": f"ashby_{slug}_{job['id']}",
                         "company": display_name,
                         "title": title,
                         "location": loc or "Unspecified",
+                        "salary": extract_salary(desc, structured_summary=comp_summary),
                         "url": job.get("jobUrl", ""),
                     })
         except Exception as e:
@@ -141,9 +231,13 @@ def send_email(new_jobs):
     msg["From"] = user
     msg["To"] = user
 
-    lines = ["New entry-level / early-career roles found in the last 6 hours:\n"]
+    lines = ["New entry-level roles (≤3 YoE) found in the last 6 hours:\n"]
     for j in new_jobs:
-        lines.append(f"• [{j['company']}] {j['title']} ({j['location']})\n  Apply: {j['url']}\n")
+        lines.append(
+            f"• [{j['company']}] {j['title']}\n"
+            f"  Location: {j['location']} | Salary: {j['salary']}\n"
+            f"  Apply: {j['url']}\n"
+        )
     msg.set_content("\n".join(lines))
 
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
@@ -167,7 +261,6 @@ if __name__ == "__main__":
         if job["id"] not in seen:
             new_jobs.append(job)
 
-    # Sort newest-discovered roles to the top for the UI
     current_jobs.sort(key=lambda j: (j["first_seen"], j["company"]), reverse=True)
     save_json(JOBS_FILE, {"updated_at": now_iso, "count": len(current_jobs), "jobs": current_jobs})
 
