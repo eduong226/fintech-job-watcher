@@ -1,0 +1,555 @@
+{
+  "updated_at": "2026-12-14T04:30:46.680582+00:00",
+  "count": 61,
+  "jobs": [
+    {
+      "id": "gh_stripe_6042172",
+      "company": "Stripe",
+      "title": "Backend Engineer, Core Technology",
+      "location": "US-Remote, Chicago, Seattle, San Francisco",
+      "salary": "Not listed",
+      "url": "https://stripe.com/jobs/search?gh_jid=6042172",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_stripe_7292520",
+      "company": "Stripe",
+      "title": "Backend Engineer, Developer & End-user Experience Platform",
+      "location": "Toronto Canada, San Francisco, Remote in US, Remote in Canada",
+      "salary": "Not listed",
+      "url": "https://stripe.com/jobs/search?gh_jid=7292520",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_stripe_8131144",
+      "company": "Stripe",
+      "title": "Backend Engineer, Link",
+      "location": "NYC, Sea, SF, Tor",
+      "salary": "Not listed",
+      "url": "https://stripe.com/jobs/search?gh_jid=8131144",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_stripe_8197135",
+      "company": "Stripe",
+      "title": "Software Engineer, High Availability and Disaster Recovery",
+      "location": "Seattle, WA",
+      "salary": "$206,086 \u2013 $285,600",
+      "url": "https://stripe.com/jobs/search?gh_jid=8197135",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_stripe_8231439",
+      "company": "Stripe",
+      "title": "Software Engineer, Metronome Infrastructure",
+      "location": "Toronto, Vancouver, Canada-Remote",
+      "salary": "Not listed",
+      "url": "https://stripe.com/jobs/search?gh_jid=8231439",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_stripe_8128744",
+      "company": "Stripe",
+      "title": "Software Engineer, New Grad",
+      "location": "San Francisco, Seattle, New York",
+      "salary": "Not listed",
+      "url": "https://stripe.com/jobs/search?gh_jid=8128744",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_stripe_7235875",
+      "company": "Stripe",
+      "title": "Software Engineer, Privy",
+      "location": "NYC-Privy",
+      "salary": "Not listed",
+      "url": "https://stripe.com/jobs/search?gh_jid=7235875",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_stripe_8089353",
+      "company": "Stripe",
+      "title": "Software Engineer, Vulnerability Management",
+      "location": "US - Remote",
+      "salary": "Not listed",
+      "url": "https://stripe.com/jobs/search?gh_jid=8089353",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_robinhood_8008723",
+      "company": "Robinhood",
+      "title": "Full Stack Software Engineer, Credit Cards & Banking",
+      "location": "Bellevue, WA; Menlo Park, CA; New York, NY",
+      "salary": "$166,000 \u2013 $195,000",
+      "url": "https://boards.greenhouse.io/robinhood/jobs/8008723?t=gh_src=&gh_jid=8008723",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_robinhood_7263592",
+      "company": "Robinhood",
+      "title": "Software Engineer, Backend",
+      "location": "Menlo Park, CA; New York, NY",
+      "salary": "$166,000 \u2013 $195,000",
+      "url": "https://boards.greenhouse.io/robinhood/jobs/7263592?t=gh_src=&gh_jid=7263592",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_robinhood_8385931",
+      "company": "Robinhood",
+      "title": "Software Engineer, Backend - Government Products",
+      "location": "Menlo Park, CA; New York, NY",
+      "salary": "$166,000 \u2013 $195,000",
+      "url": "https://boards.greenhouse.io/robinhood/jobs/8385931?t=gh_src=&gh_jid=8385931",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_robinhood_8258305",
+      "company": "Robinhood",
+      "title": "Software Engineer, Web3 Backend",
+      "location": "Menlo Park, CA; New York, NY",
+      "salary": "$166,000 \u2013 $195,000",
+      "url": "https://boards.greenhouse.io/robinhood/jobs/8258305?t=gh_src=&gh_jid=8258305",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_robinhood_8355577",
+      "company": "Robinhood",
+      "title": "Software Engineer, Web, Government Products",
+      "location": "Menlo Park, CA; New York, NY",
+      "salary": "$166,000 \u2013 $195,000",
+      "url": "https://boards.greenhouse.io/robinhood/jobs/8355577?t=gh_src=&gh_jid=8355577",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "ashby_ramp_f564dcf9-9390-4a3f-896f-8047a5086040",
+      "company": "Ramp",
+      "title": "Software Engineer, Android",
+      "location": "New York, NY (HQ)",
+      "salary": "$189,000 \u2013 $330,000",
+      "url": "https://jobs.ashbyhq.com/ramp/f564dcf9-9390-4a3f-896f-8047a5086040",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "ashby_ramp_4859cd5e-f2a9-44d7-81f7-8bfc0e62369f",
+      "company": "Ramp",
+      "title": "Software Engineer, iOS",
+      "location": "New York, NY (HQ)",
+      "salary": "$189,000 \u2013 $330,000",
+      "url": "https://jobs.ashbyhq.com/ramp/4859cd5e-f2a9-44d7-81f7-8bfc0e62369f",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "ashby_ramp_f5b60cf1-c0ec-42c1-89db-ece853e998ab",
+      "company": "Ramp",
+      "title": "Software Engineer, Growth Platform",
+      "location": "New York, NY (HQ)",
+      "salary": "$168K \u2013 $275.1K \u2022 Offers Equity",
+      "url": "https://jobs.ashbyhq.com/ramp/f5b60cf1-c0ec-42c1-89db-ece853e998ab",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "ashby_ramp_8fa367de-71ba-409e-befd-175a163acb1b",
+      "company": "Ramp",
+      "title": "Software Engineer, Backend, Identity",
+      "location": "New York, NY (HQ)",
+      "salary": "$168K \u2013 $284.9K \u2022 Offers Equity",
+      "url": "https://jobs.ashbyhq.com/ramp/8fa367de-71ba-409e-befd-175a163acb1b",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "ashby_ramp_be496b52-cfbf-494e-b862-61fb4a188b24",
+      "company": "Ramp",
+      "title": "Software Engineer, Production Engineering",
+      "location": "New York, NY (HQ)",
+      "salary": "$168K \u2013 $324.5K \u2022 Offers Equity",
+      "url": "https://jobs.ashbyhq.com/ramp/be496b52-cfbf-494e-b862-61fb4a188b24",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "ashby_ramp_6a7e382f-240a-4952-b9e5-7fe2b3856bc9",
+      "company": "Ramp",
+      "title": "Applied AI Engineer, Fullstack",
+      "location": "New York, NY (HQ)",
+      "salary": "$204.4K \u2013 $352K \u2022 Offers Equity",
+      "url": "https://jobs.ashbyhq.com/ramp/6a7e382f-240a-4952-b9e5-7fe2b3856bc9",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "ashby_ramp_b614563f-3ce6-4dca-b5ba-0e5a6c8bda27",
+      "company": "Ramp",
+      "title": "Software Engineer, Forward Deployed, AI Solutions",
+      "location": "New York, NY (HQ)",
+      "salary": "$189,000 \u2013 $330,000",
+      "url": "https://jobs.ashbyhq.com/ramp/b614563f-3ce6-4dca-b5ba-0e5a6c8bda27",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "ashby_ramp_b7514711-8a29-4bd2-a97a-967be14e336f",
+      "company": "Ramp",
+      "title": "Software Engineer, Backend, AI Spend Management",
+      "location": "New York, NY (HQ)",
+      "salary": "$204,000 \u2013 $280,000",
+      "url": "https://jobs.ashbyhq.com/ramp/b7514711-8a29-4bd2-a97a-967be14e336f",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "ashby_ramp_47a75895-24af-49b7-9858-1be0ec0e7c71",
+      "company": "Ramp",
+      "title": "Software Engineer, Backend, Accounts Receivable",
+      "location": "New York, NY (HQ)",
+      "salary": "$204,000 \u2013 $280,000",
+      "url": "https://jobs.ashbyhq.com/ramp/47a75895-24af-49b7-9858-1be0ec0e7c71",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "ashby_ramp_c0a71032-1efb-40dc-b1e8-aa0f30cd5961",
+      "company": "Ramp",
+      "title": "Software Engineer, Backend, Accounting",
+      "location": "New York, NY (HQ)",
+      "salary": "$172,000 \u2013 $280,000",
+      "url": "https://jobs.ashbyhq.com/ramp/c0a71032-1efb-40dc-b1e8-aa0f30cd5961",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "ashby_ramp_09360e92-fc95-4ba6-9611-dfefd60b13ce",
+      "company": "Ramp",
+      "title": "Software Engineer, Forward Deployed, Enterprise Product",
+      "location": "New York, NY (HQ)",
+      "salary": "$189,000 \u2013 $330,000",
+      "url": "https://jobs.ashbyhq.com/ramp/09360e92-fc95-4ba6-9611-dfefd60b13ce",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "ashby_ramp_939892e5-5273-4bfc-8c41-a6c51cabb228",
+      "company": "Ramp",
+      "title": "Software Engineer, Backend, Comms Platform",
+      "location": "Remote (US)",
+      "salary": "$172,000 \u2013 $280,000",
+      "url": "https://jobs.ashbyhq.com/ramp/939892e5-5273-4bfc-8c41-a6c51cabb228",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "ashby_ramp_6e717b06-6613-42ad-a1ee-f852a305fa37",
+      "company": "Ramp",
+      "title": "Software Engineer, Fullstack, Spend Controls",
+      "location": "New York, NY (HQ)",
+      "salary": "$172,000 \u2013 $240,000",
+      "url": "https://jobs.ashbyhq.com/ramp/6e717b06-6613-42ad-a1ee-f852a305fa37",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "ashby_ramp_3cfbf693-58e3-423f-87a8-a93dbd0839b0",
+      "company": "Ramp",
+      "title": "Software Engineer, Backend, AI Ventures",
+      "location": "New York, NY (HQ)",
+      "salary": "$204,000 \u2013 $330,000",
+      "url": "https://jobs.ashbyhq.com/ramp/3cfbf693-58e3-423f-87a8-a93dbd0839b0",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "ashby_moderntreasury_f2ff4c9c-0c2f-4bb8-b446-77cab281126a",
+      "company": "Modern Treasury",
+      "title": "Software Engineer ",
+      "location": "San Francisco",
+      "salary": "$120,000 \u2013 $240,000",
+      "url": "https://jobs.ashbyhq.com/moderntreasury/f2ff4c9c-0c2f-4bb8-b446-77cab281126a",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_coinbase_8431792",
+      "company": "Coinbase",
+      "title": "Software Engineer",
+      "location": "Remote - USA",
+      "salary": "Not listed",
+      "url": "https://www.coinbase.com/careers/positions/8431792?gh_jid=8431792",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_coinbase_8443733",
+      "company": "Coinbase",
+      "title": "Software Engineer",
+      "location": "Remote - USA",
+      "salary": "$128,775 \u2013 $151,500",
+      "url": "https://www.coinbase.com/careers/positions/8443733?gh_jid=8443733",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_coinbase_8164730",
+      "company": "Coinbase",
+      "title": "Software Engineer, CDP - Payment Acceptance ",
+      "location": "Remote - USA",
+      "salary": "$152,405 \u2013 $179,300",
+      "url": "https://www.coinbase.com/careers/positions/8164730?gh_jid=8164730",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_coinbase_8304038",
+      "company": "Coinbase",
+      "title": "Software Engineer - Crypto Data Foundations",
+      "location": "Remote - USA",
+      "salary": "$152,405 \u2013 $179,300",
+      "url": "https://www.coinbase.com/careers/positions/8304038?gh_jid=8304038",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_coinbase_8177946",
+      "company": "Coinbase",
+      "title": "Software Engineer- Money Movement ",
+      "location": "Remote - USA",
+      "salary": "Not listed",
+      "url": "https://www.coinbase.com/careers/positions/8177946?gh_jid=8177946",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_coinbase_8165441",
+      "company": "Coinbase",
+      "title": "Software Engineer, Security Platform",
+      "location": "Remote - India",
+      "salary": "Not listed",
+      "url": "https://www.coinbase.com/careers/positions/8165441?gh_jid=8165441",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_coinbase_8139750",
+      "company": "Coinbase",
+      "title": "Software Engineer, Wallets, Liquidity and Bridging Team",
+      "location": "Remote - USA",
+      "salary": "$152,405 \u2013 $179,300",
+      "url": "https://www.coinbase.com/careers/positions/8139750?gh_jid=8139750",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_chime_8944925002",
+      "company": "Chime",
+      "title": "Software Engineer, Deposits & Insights",
+      "location": "San Francisco, CA, USA",
+      "salary": "$156,000 \u2013 $184,000",
+      "url": "https://boards.greenhouse.io/chime/jobs/8944925002?gh_jid=8944925002",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_chime_8782503002",
+      "company": "Chime",
+      "title": "Software Engineer, Growth",
+      "location": "San Francisco, CA, USA",
+      "salary": "$133,000 \u2013 $184,000",
+      "url": "https://boards.greenhouse.io/chime/jobs/8782503002?gh_jid=8782503002",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_chime_8616359002",
+      "company": "Chime",
+      "title": "Software Engineer, Infrastructure",
+      "location": "Chicago, IL, USA; New York, NY, USA; San Francisco, CA, USA",
+      "salary": "$133,000 \u2013 $184,000",
+      "url": "https://boards.greenhouse.io/chime/jobs/8616359002?gh_jid=8616359002",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_chime_8859182002",
+      "company": "Chime",
+      "title": "Software Engineer, Infrastructure Platform ",
+      "location": "Chicago, IL, USA; New York, NY, USA; San Francisco, CA, USA",
+      "salary": "$133,000 \u2013 $184,000",
+      "url": "https://boards.greenhouse.io/chime/jobs/8859182002?gh_jid=8859182002",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_chime_8657011002",
+      "company": "Chime",
+      "title": "Software Engineer, Lending",
+      "location": "San Francisco, CA, USA",
+      "salary": "$133,000 \u2013 $184,000",
+      "url": "https://boards.greenhouse.io/chime/jobs/8657011002?gh_jid=8657011002",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_chime_8875663002",
+      "company": "Chime",
+      "title": "Software Engineer, Trust & Safety",
+      "location": "Chicago, IL, USA; San Francisco, CA, USA",
+      "salary": "$117,000 \u2013 $184,000",
+      "url": "https://boards.greenhouse.io/chime/jobs/8875663002?gh_jid=8875663002",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_brex_8605062002",
+      "company": "Brex",
+      "title": "Software Engineer II, Data Enablement Platform",
+      "location": "New York, New York, United States",
+      "salary": "$152,000 \u2013 $190,000",
+      "url": "https://www.brex.com/careers/8605062002?gh_jid=8605062002",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_brex_8605074002",
+      "company": "Brex",
+      "title": "Software Engineer II, Data Enablement Platform",
+      "location": "Seattle, Washington, United States",
+      "salary": "$152,000 \u2013 $190,000",
+      "url": "https://www.brex.com/careers/8605074002?gh_jid=8605074002",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_brex_8605070002",
+      "company": "Brex",
+      "title": "Software Engineer II, Data Enablement Platform",
+      "location": "San Francisco, California, United States",
+      "salary": "$152,000 \u2013 $190,000",
+      "url": "https://www.brex.com/careers/8605070002?gh_jid=8605070002",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_block_5509033008",
+      "company": "Block",
+      "title": "Software Engineer, Bank Rails",
+      "location": "Seattle, WA, United States of America",
+      "salary": "$142,000 \u2013 $213,000",
+      "url": "http://block.xyz/careers/jobs/5509033008?gh_jid=5509033008",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_block_5505322008",
+      "company": "Block",
+      "title": "Software Engineer, Bank Rails",
+      "location": "Bay Area, CA, United States of America",
+      "salary": "$142,000 \u2013 $213,000",
+      "url": "http://block.xyz/careers/jobs/5505322008?gh_jid=5505322008",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_block_5505326008",
+      "company": "Block",
+      "title": "Software Engineer, Bank Rails",
+      "location": "Melbourne, Australia",
+      "salary": "Not listed",
+      "url": "http://block.xyz/careers/jobs/5505326008?gh_jid=5505326008",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_block_4901418008",
+      "company": "Block",
+      "title": "Software Engineer, Finance Applications",
+      "location": "Bay Area, CA, United States of America",
+      "salary": "$217,800 \u2013 $326,800",
+      "url": "http://block.xyz/careers/jobs/4901418008?gh_jid=4901418008",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_block_5369947008",
+      "company": "Block",
+      "title": "Software Engineer, Financial Platform - Issuing",
+      "location": "Melbourne, Australia",
+      "salary": "Not listed",
+      "url": "http://block.xyz/careers/jobs/5369947008?gh_jid=5369947008",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_block_5427880008",
+      "company": "Block",
+      "title": "Software Engineer, Program Engineering",
+      "location": "Bay Area, CA, United States of America",
+      "salary": "$217,800 \u2013 $326,800",
+      "url": "http://block.xyz/careers/jobs/5427880008?gh_jid=5427880008",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_affirm_8039471003",
+      "company": "Affirm",
+      "title": "Analyst, Early Career (Full Stack)",
+      "location": "New York, New York, United States; San Francisco, California, United States",
+      "salary": "Not listed",
+      "url": "https://job-boards.greenhouse.io/affirm/jobs/8039471003",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_affirm_8008649003",
+      "company": "Affirm",
+      "title": "Software Engineer, Early Career (NYC)",
+      "location": "New York, New York, United States",
+      "salary": "Not listed",
+      "url": "https://job-boards.greenhouse.io/affirm/jobs/8008649003",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_affirm_8010617003",
+      "company": "Affirm",
+      "title": "Software Engineer, Early Career (SF)",
+      "location": "San Francisco, California, United States",
+      "salary": "Not listed",
+      "url": "https://job-boards.greenhouse.io/affirm/jobs/8010617003",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_affirm_8222697003",
+      "company": "Affirm",
+      "title": "Software Engineer I, Backend",
+      "location": "Remote US",
+      "salary": "Not listed",
+      "url": "https://job-boards.greenhouse.io/affirm/jobs/8222697003",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_affirm_8222698003",
+      "company": "Affirm",
+      "title": "Software Engineer I, Backend ",
+      "location": "Remote Canada",
+      "salary": "$101,000 \u2013 $151,000",
+      "url": "https://job-boards.greenhouse.io/affirm/jobs/8222698003",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_affirm_8208526003",
+      "company": "Affirm",
+      "title": "Software Engineer I, Backend (Edge Traffic)   ",
+      "location": "Remote Canada",
+      "salary": "$101,000 \u2013 $151,000",
+      "url": "https://job-boards.greenhouse.io/affirm/jobs/8208526003",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_affirm_8040751003",
+      "company": "Affirm",
+      "title": "Software Engineer II - CIAM",
+      "location": "Remote US",
+      "salary": "$165,000 \u2013 $225,000",
+      "url": "https://job-boards.greenhouse.io/affirm/jobs/8040751003",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_affirm_8040753003",
+      "company": "Affirm",
+      "title": "Software Engineer II - CIAM",
+      "location": "Remote Canada",
+      "salary": "$133,000 \u2013 $183,000",
+      "url": "https://job-boards.greenhouse.io/affirm/jobs/8040753003",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_affirm_8016932003",
+      "company": "Affirm",
+      "title": "Software Engineer II - Enterprise IAM",
+      "location": "Remote Canada",
+      "salary": "$133,000 \u2013 $183,000",
+      "url": "https://job-boards.greenhouse.io/affirm/jobs/8016932003",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_affirm_7749755003",
+      "company": "Affirm",
+      "title": "Software Engineer II, Fullstack (Capital Orchestration)",
+      "location": "Remote US",
+      "salary": "$165,000 \u2013 $225,000",
+      "url": "https://job-boards.greenhouse.io/affirm/jobs/7749755003",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    },
+    {
+      "id": "gh_affirm_8197543003",
+      "company": "Affirm",
+      "title": "Software Engineer II, Full stack (Open Banking)",
+      "location": "Remote UK",
+      "salary": "Not listed",
+      "url": "https://job-boards.greenhouse.io/affirm/jobs/8197543003",
+      "first_seen": "2026-12-14T04:30:46.680582+00:00"
+    }
+  ]
+}

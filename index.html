@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fintech Entry-Level SWE Board</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --new: #22c55e; }
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --new: #22c55e; --pay: #34d399; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); max-width: 1000px; margin: 0 auto; padding: 2rem 1rem; }
     header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
     h1 { margin: 0; font-size: 1.6rem; }
@@ -14,8 +14,10 @@
     input, select { background: var(--card); color: var(--text); border: 1px solid #334155; border-radius: 8px; padding: 0.6rem 0.9rem; font-size: 0.95rem; }
     input { flex: 1; min-width: 220px; }
     .job { background: var(--card); border: 1px solid #334155; border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-    .job-title { font-weight: 600; font-size: 1.05rem; margin-bottom: 0.25rem; }
-    .job-meta { color: var(--muted); font-size: 0.88rem; }
+    .job-title { font-weight: 600; font-size: 1.05rem; margin-bottom: 0.3rem; }
+    .job-meta { color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .salary { color: var(--pay); font-weight: 600; background: rgba(52, 211, 153, 0.12); padding: 0.15rem 0.55rem; border-radius: 6px; }
+    .salary.missing { color: var(--muted); background: rgba(148, 163, 184, 0.12); font-weight: 500; }
     .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 999px; margin-left: 0.5rem; background: var(--new); color: #052e16; vertical-align: middle; }
     .apply { background: var(--accent); color: #0f172a; text-decoration: none; font-weight: 600; padding: 0.55rem 1rem; border-radius: 8px; white-space: nowrap; }
     .apply:hover { opacity: 0.9; }
@@ -28,7 +30,7 @@
   </header>
 
   <div class="controls">
-    <input id="search" type="search" placeholder="Filter by title or location (e.g. San Francisco, Backend, Test)..." />
+    <input id="search" type="search" placeholder="Search title or location (e.g. San Francisco, Backend, Test)..." />
     <select id="companyFilter"><option value="">All Companies</option></select>
   </div>
 
@@ -47,14 +49,23 @@
       );
 
       document.getElementById("list").innerHTML = filtered.length
-        ? filtered.map(j => `
+        ? filtered.map(j => {
+          const pay = j.salary || "Not listed";
+          const payClass = pay === "Not listed" ? "salary missing" : "salary";
+          return `
           <div class="job">
             <div>
               <div class="job-title">${j.title}${isNew(j.first_seen) ? '<span class="badge">NEW</span>' : ''}</div>
-              <div class="job-meta"><strong>${j.company}</strong> · ${j.location} · Seen ${new Date(j.first_seen).toLocaleDateString()}</div>
+              <div class="job-meta">
+                <strong>${j.company}</strong>
+                <span>· ${j.location}</span>
+                <span class="${payClass}">${pay}</span>
+                <span>· Seen ${new Date(j.first_seen).toLocaleDateString()}</span>
+              </div>
             </div>
             <a class="apply" href="${j.url}" target="_blank" rel="noopener">Apply ↗</a>
-          </div>`).join("")
+          </div>`;
+        }).join("")
         : '<p class="meta">No matching entry-level roles right now.</p>';
     }
 
@@ -62,12 +73,13 @@
       .then(r => r.json())
       .then(data => {
         allJobs = data.jobs || [];
-        document.getElementById("status").textContent = `${allJobs.length} active roles · Updated ${new Date(data.updated_at).toLocaleString()}`;
+        document.getElementById("status").textContent = `${allJobs.length} active roles (≤3 YoE) · Updated ${new Date(data.updated_at).toLocaleString()}`;
         const companies = [...new Set(allJobs.map(j => j.company))].sort();
         const select = document.getElementById("companyFilter");
         companies.forEach(c => {
           const opt = document.createElement("option");
-          opt.value = c; opt.textContent = c;
+          opt.value = c;
+          opt.textContent = `${c} (${allJobs.filter(j => j.company === c).length})`;
           select.appendChild(opt);
         });
         render();
