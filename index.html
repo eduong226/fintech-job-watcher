@@ -5,20 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fintech Entry-Level SWE Board</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --new: #22c55e; --pay: #34d399; }
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --today: #22c55e; --pay: #34d399; --rec: #f59e0b; --stale: #fb923c; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); max-width: 1000px; margin: 0 auto; padding: 2rem 1rem; }
     header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
     h1 { margin: 0; font-size: 1.6rem; }
     .meta { color: var(--muted); font-size: 0.9rem; }
-    .controls { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
-    input, select { background: var(--card); color: var(--text); border: 1px solid #334155; border-radius: 8px; padding: 0.6rem 0.9rem; font-size: 0.95rem; }
+    .controls { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-bottom: 1.25rem; align-items: center; }
+    input, select, .toggle { background: var(--card); color: var(--text); border: 1px solid #334155; border-radius: 8px; padding: 0.6rem 0.9rem; font-size: 0.92rem; }
     input { flex: 1; min-width: 220px; }
+    .toggle { cursor: pointer; user-select: none; font-weight: 600; transition: all 0.15s; }
+    .toggle.active { background: rgba(245, 158, 11, 0.18); border-color: var(--rec); color: #fcd34d; }
+    .toggle.active-blue { background: rgba(56, 189, 248, 0.18); border-color: var(--accent); color: #7dd3fc; }
     .job { background: var(--card); border: 1px solid #334155; border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-    .job-title { font-weight: 600; font-size: 1.05rem; margin-bottom: 0.3rem; }
-    .job-meta { color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .job.recommended { border-color: rgba(245, 158, 11, 0.55); background: linear-gradient(90deg, rgba(245, 158, 11, 0.06), var(--card) 35%); }
+    .job-title { font-weight: 600; font-size: 1.05rem; margin-bottom: 0.35rem; }
+    .job-meta { color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.45rem; }
     .salary { color: var(--pay); font-weight: 600; background: rgba(52, 211, 153, 0.12); padding: 0.15rem 0.55rem; border-radius: 6px; }
     .salary.missing { color: var(--muted); background: rgba(148, 163, 184, 0.12); font-weight: 500; }
-    .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 999px; margin-left: 0.5rem; background: var(--new); color: #052e16; vertical-align: middle; }
+    .age-stale { color: #fdba74; font-weight: 600; background: rgba(251, 146, 60, 0.16); border: 1px solid rgba(251, 146, 60, 0.45); padding: 0.12rem 0.5rem; border-radius: 6px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .skill { font-size: 0.75rem; color: #cbd5e1; background: #0f172a; border: 1px solid #334155; padding: 0.12rem 0.5rem; border-radius: 6px; }
+    .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 999px; margin-left: 0.45rem; vertical-align: middle; }
+    .badge.rec { background: var(--rec); color: #451a03; }
+    .badge.today { background: var(--today); color: #052e16; }
     .apply { background: var(--accent); color: #0f172a; text-decoration: none; font-weight: 600; padding: 0.55rem 1rem; border-radius: 8px; white-space: nowrap; }
     .apply:hover { opacity: 0.9; }
   </style>
@@ -30,50 +39,75 @@
   </header>
 
   <div class="controls">
-    <input id="search" type="search" placeholder="Search title or location (e.g. San Francisco, Backend, Test)..." />
+    <input id="search" type="search" placeholder="Search title, location, or skill (e.g. Python, Playwright, San Francisco)..." />
     <select id="companyFilter"><option value="">All Companies</option></select>
+    <button id="recToggle" class="toggle" type="button">⭐ Recommended Only</button>
+    <button id="bayToggle" class="toggle" type="button">📍 Bay Area / Remote</button>
   </div>
 
   <div id="list"></div>
 
   <script>
     let allJobs = [];
-    const isNew = (iso) => (Date.now() - new Date(iso).getTime()) < 24 * 60 * 60 * 1000;
+    let recOnly = false;
+    let bayOrRemoteOnly = false;
+    const BAY_REMOTE_RE = /\b(san francisco|sf|bay area|foster city|palo alto|mountain view|menlo park|san jose|sunnyvale|oakland|silicon valley|california|remote)\b/i;
+
+    function formatAge(iso) {
+      const diffHours = (Date.now() - new Date(iso).getTime()) / (1000 * 60 * 60);
+      if (diffHours < 24) return { label: "Today", isToday: true, isStale: false };
+      const days = Math.floor(diffHours / 24);
+      return { label: `${days}d ago`, isToday: false, isStale: days > 7 };
+    }
 
     function render() {
       const q = document.getElementById("search").value.toLowerCase();
       const comp = document.getElementById("companyFilter").value;
       const filtered = allJobs.filter(j =>
         (!comp || j.company === comp) &&
-        (`${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q))
+        (!recOnly || j.recommended) &&
+        (!bayOrRemoteOnly || BAY_REMOTE_RE.test(j.location || "")) &&
+        (`${j.title} ${j.company} ${j.location} ${(j.skills || []).join(" ")}`.toLowerCase().includes(q))
       );
 
       document.getElementById("list").innerHTML = filtered.length
         ? filtered.map(j => {
           const pay = j.salary || "Not listed";
           const payClass = pay === "Not listed" ? "salary missing" : "salary";
+          const age = formatAge(j.posted_at);
+          const dateStr = new Date(j.posted_at).toLocaleDateString();
+          const ageHtml = age.isStale
+            ? `<span class="age-stale" title="${new Date(j.posted_at).toLocaleString()}">Posted ${age.label} (${dateStr})</span>`
+            : `<span title="${new Date(j.posted_at).toLocaleString()}">· Posted ${age.label} (${dateStr})</span>`;
+          const skillsHtml = (j.skills || []).map(s => `<span class="skill">${s}</span>`).join("");
           return `
-          <div class="job">
+          <div class="job ${j.recommended ? 'recommended' : ''}">
             <div>
-              <div class="job-title">${j.title}${isNew(j.first_seen) ? '<span class="badge">NEW</span>' : ''}</div>
+              <div class="job-title">
+                ${j.title}
+                ${j.recommended ? '<span class="badge rec">⭐ RECOMMENDED</span>' : ''}
+                ${age.isToday ? '<span class="badge today">TODAY</span>' : ''}
+              </div>
               <div class="job-meta">
                 <strong>${j.company}</strong>
                 <span>· ${j.location}</span>
                 <span class="${payClass}">${pay}</span>
-                <span>· Seen ${new Date(j.first_seen).toLocaleDateString()}</span>
+                ${ageHtml}
               </div>
+              <div class="skills">${skillsHtml}</div>
             </div>
             <a class="apply" href="${j.url}" target="_blank" rel="noopener">Apply ↗</a>
           </div>`;
         }).join("")
-        : '<p class="meta">No matching entry-level roles right now.</p>';
+        : '<p class="meta">No matching roles for these filters.</p>';
     }
 
     fetch("jobs.json")
       .then(r => r.json())
       .then(data => {
-        allJobs = data.jobs || [];
-        document.getElementById("status").textContent = `${allJobs.length} active roles (≤3 YoE) · Updated ${new Date(data.updated_at).toLocaleString()}`;
+        allJobs = (data.jobs || []).sort((a, b) => new Date(b.posted_at) - new Date(a.posted_at));
+        const recCount = allJobs.filter(j => j.recommended).length;
+        document.getElementById("status").textContent = `${allJobs.length} roles (${recCount} ⭐ recommended) · Last 30 days · Updated ${new Date(data.updated_at).toLocaleString()}`;
         const companies = [...new Set(allJobs.map(j => j.company))].sort();
         const select = document.getElementById("companyFilter");
         companies.forEach(c => {
@@ -87,6 +121,16 @@
 
     document.getElementById("search").addEventListener("input", render);
     document.getElementById("companyFilter").addEventListener("change", render);
+    document.getElementById("recToggle").addEventListener("click", e => {
+      recOnly = !recOnly;
+      e.currentTarget.classList.toggle("active", recOnly);
+      render();
+    });
+    document.getElementById("bayToggle").addEventListener("click", e => {
+      bayOrRemoteOnly = !bayOrRemoteOnly;
+      e.currentTarget.classList.toggle("active-blue", bayOrRemoteOnly);
+      render();
+    });
   </script>
 </body>
 </html>
